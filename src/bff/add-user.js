@@ -1,7 +1,7 @@
 import { generateDate } from './generate-date';
 
-export const addUser = (login, password) =>
-	fetch('http://localhost:3000/users', {
+export const addUser = async (login, password) => {
+	const response = await fetch('http://localhost:3000/users', {
 		method: 'POST',
 		headers: {
 			'Content-type': 'application/json; charset=UTF-8',
@@ -13,3 +13,6 @@ export const addUser = (login, password) =>
 			role_id: 2,
 		}),
 	});
+
+	return await response.json();
+};
