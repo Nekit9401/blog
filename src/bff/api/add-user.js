@@ -1,4 +1,4 @@
-import { generateDate } from './generate-date';
+import { generateDate } from '../utils';
 
 export const addUser = async (login, password) => {
 	const response = await fetch('http://localhost:3000/users', {
@@ -9,7 +9,7 @@ export const addUser = async (login, password) => {
 		body: JSON.stringify({
 			login,
 			password,
-			registed_at: generateDate(),
+			registered_at: generateDate(),
 			role_id: 2,
 		}),
 	});

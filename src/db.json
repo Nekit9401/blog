@@ -4,64 +4,8 @@
       "id": "001",
       "login": "name",
       "password": "qwerty",
-      "registed_at": "2030-08-24",
+      "registered_at": "2030-08-24",
       "role_id": 0
-    },
-    {
-      "login": "nikita",
-      "password": "qwerty",
-      "registed_at": "2041-08-01 21:54",
-      "role_id": 2,
-      "id": "7FC6KIu"
-    },
-    {
-      "login": "teat",
-      "password": "qwerty",
-      "registed_at": "2055-04-17 22:17",
-      "role_id": 2,
-      "id": "_xMy4JO"
-    },
-    {
-      "login": "test2",
-      "password": "qwerty",
-      "registed_at": "2059-04-10 09:59",
-      "role_id": 2,
-      "id": "Yo1ME32"
-    },
-    {
-      "login": "test3",
-      "password": "qwerty",
-      "registed_at": "2042-04-02 09:40",
-      "role_id": 2,
-      "id": "iPF23BT"
-    },
-    {
-      "login": "test4",
-      "password": "qwerty",
-      "registed_at": "2051-01-21 02:23",
-      "role_id": 2,
-      "id": "rgLazMW"
-    },
-    {
-      "login": "test5",
-      "password": "qwerty",
-      "registed_at": "2061-10-25 11:36",
-      "role_id": 2,
-      "id": "vvS5XRF"
-    },
-    {
-      "login": "tese6",
-      "password": "qwerty",
-      "registed_at": "2035-12-14 00:04",
-      "role_id": 2,
-      "id": "x8b2cYw"
-    },
-    {
-      "login": "test",
-      "password": "qwerty",
-      "registed_at": "2042-07-02 15:50",
-      "role_id": 2,
-      "id": "Iu0VKoT"
     }
   ],
   "roles": [
