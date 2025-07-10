@@ -1,0 +1,64 @@
+import { useState } from 'react';
+import styled from 'styled-components';
+import { Icon } from '../../../../components';
+import { Comment } from './components';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUserId, selectUserLogin } from '../../../../redux/selectors';
+import { useServerRequest } from '../../../../hooks';
+import { addCommentAsync } from '../../../../redux/thunks';
+
+const CommentsContainer = ({ className, comments, postId }) => {
+	const [newComment, setNewComment] = useState('');
+
+	const dispatch = useDispatch();
+	const userId = useSelector(selectUserId);
+	const authorName = useSelector(selectUserLogin);
+	const requestServer = useServerRequest();
+
+	const onNewCommentAdd = (postId, userId, authorName, content) => {
+		dispatch(addCommentAsync(requestServer, postId, userId, authorName, content));
+		setNewComment('');
+	};
+
+	return (
+		<div className={className}>
+			<div className='new-comment'>
+				<textarea
+					name='comment'
+					value={newComment}
+					placeholder='Комментарий...'
+					onChange={({ target }) => setNewComment(target.value)}
+				></textarea>
+				<Icon
+					iconId='fa-paper-plane-o'
+					size={18}
+					margin={'0 0 0 10px'}
+					onClick={() => onNewCommentAdd(postId, userId, authorName, newComment)}
+				/>
+			</div>
+			<div className='comments-list'>
+				{comments.map(({ id, author, content, publishedAt }) => (
+					<Comment key={id} id={id} author={author} content={content} publishedAt={publishedAt} />
+				))}
+			</div>
+		</div>
+	);
+};
+
+export const Comments = styled(CommentsContainer)`
+	width: 580px;
+	margin: 20px auto;
+
+	& .new-comment {
+		display: flex;
+		width: 100%;
+	}
+
+	& .new-comment textarea {
+		padding: 10px;
+		font-size: 18px;
+		width: 550px;
+		height: 120px;
+		resize: none;
+	}
+`;

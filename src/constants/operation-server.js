@@ -2,6 +2,8 @@ export const OPERATION_SERVER = {
 	AUTHORIZE: 'authorize',
 	FETCH_ROLES: 'fetchRoles',
 	FETCH_USERS: 'fetchUsers',
+	FETCH_POST: 'fetchPost',
+	ADD_POST_COMMENT: 'addPostComment',
 	UPDATE_USER_ROLE: 'updateUserRole',
 	REMOVE_USER: 'removeUser',
 	REGISTER: 'register',

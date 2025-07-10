@@ -14,10 +14,10 @@ export const useServerRequest = () => {
 				OPERATION_SERVER.AUTHORIZE,
 				OPERATION_SERVER.UPDATE_USER_ROLE,
 				OPERATION_SERVER.REMOVE_USER,
+				OPERATION_SERVER.FETCH_POST,
 			].includes(operation)
 				? params
 				: [session, ...params];
-			console.log(request);
 
 			return server[operation](...request);
 		},

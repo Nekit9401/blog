@@ -3,7 +3,10 @@
 import { Route, Routes } from 'react-router-dom';
 import styled from 'styled-components';
 import { Header, Footer } from './components';
-import { Authorization, Registration, Users } from './pages';
+import { Authorization, Post, Registration, Users } from './pages';
+import { useDispatch } from 'react-redux';
+import { useLayoutEffect } from 'react';
+import { setUSer } from './redux/actions';
 
 const AppColumn = styled.div`
 	display: flex;
@@ -16,10 +19,29 @@ const AppColumn = styled.div`
 `;
 
 const Page = styled.div`
-	padding: 120px 0;
+	padding: 120px 0 20px;
 `;
 
 export const Blog = () => {
+	const dispatch = useDispatch();
+
+	useLayoutEffect(() => {
+		const currentUserDataJSON = sessionStorage.getItem('userData');
+
+		if (!currentUserDataJSON) {
+			return;
+		}
+
+		const currentUserData = JSON.parse(currentUserDataJSON);
+
+		dispatch(
+			setUSer({
+				...currentUserData,
+				roleId: Number(currentUserData.roleId),
+			}),
+		);
+	}, [dispatch]);
+
 	return (
 		<AppColumn>
 			<Header />
@@ -30,7 +52,7 @@ export const Blog = () => {
 					<Route path='/register' element={<Registration />} />
 					<Route path='/users' element={<Users />} />
 					<Route path='/post' element={<div>Новая статья</div>} />
-					<Route path='/post/:postId' element={<div>Статья</div>} />
+					<Route path='/post/:id' element={<Post />} />
 					<Route path='*' element={<div>Ошибка</div>} />
 				</Routes>
 			</Page>
