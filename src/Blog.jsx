@@ -2,7 +2,7 @@
 // import styles from 'App.module.css';
 import { Route, Routes } from 'react-router-dom';
 import styled from 'styled-components';
-import { Header, Footer } from './components';
+import { Header, Footer, Modal } from './components';
 import { Authorization, Post, Registration, Users } from './pages';
 import { useDispatch } from 'react-redux';
 import { useLayoutEffect } from 'react';
@@ -57,6 +57,7 @@ export const Blog = () => {
 				</Routes>
 			</Page>
 			<Footer />
+			<Modal />
 		</AppColumn>
 	);
 };

@@ -8,4 +8,5 @@ export const OPERATION_SERVER = {
 	REMOVE_USER: 'removeUser',
 	REGISTER: 'register',
 	LOGOUT: 'logout',
+	REMOVE_POST_COMMENT: 'removePostComment',
 };

@@ -17,6 +17,7 @@ export const sessions = {
 		deleteSession(session.id);
 	},
 	async access(hash, accessRole) {
+		if (!hash) return;
 		const session = await getSession(hash);
 
 		return !!session.user && accessRole.includes(session.user.roleId);

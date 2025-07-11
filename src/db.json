@@ -11,15 +11,8 @@
       "login": "nikita",
       "password": "qwerty",
       "registered_at": "2058-03-22 11:20",
-      "role_id": 2,
+      "role_id": 1,
       "id": "AKKWQwe"
-    },
-    {
-      "login": "test4",
-      "password": "qwerty",
-      "registered_at": "2036-01-08 10:08",
-      "role_id": 2,
-      "id": "TBAD10o"
     },
     {
       "login": "test",
@@ -27,27 +20,6 @@
       "registered_at": "2034-02-22 01:56",
       "role_id": 2,
       "id": "jwnpaP6"
-    },
-    {
-      "login": "test2",
-      "password": "qwerty",
-      "registered_at": "2060-07-14 03:12",
-      "role_id": 2,
-      "id": "WexQ2MI"
-    },
-    {
-      "login": "test5",
-      "password": "qwerty",
-      "registered_at": "2055-12-29 11:31",
-      "role_id": 2,
-      "id": "Ti8B_qV"
-    },
-    {
-      "login": "test6",
-      "password": "qwerty",
-      "registered_at": "2061-12-21 16:46",
-      "role_id": 2,
-      "id": "6h4OFWf"
     }
   ],
   "roles": [
@@ -180,62 +152,30 @@
       "author": "name",
       "author_id": "001",
       "post_id": "001",
-      "content": "еу",
-      "published_at": "2058-02-06 18:13",
+      "content": "wswswswsw",
+      "published_at": "2061-08-20 08:47",
       "id": 1
     },
     {
-      "author": "test6",
-      "author_id": "6h4OFWf",
-      "post_id": "002",
-      "content": "Здаров",
-      "published_at": "2049-10-14 13:03",
-      "id": 2
-    },
-    {
-      "author": "test6",
-      "author_id": "6h4OFWf",
-      "post_id": "002",
-      "content": "wwdwdwd",
-      "published_at": "2064-07-15 17:44",
+      "author": "name",
+      "author_id": "001",
+      "post_id": "001",
+      "content": "wswswswsws",
+      "published_at": "2049-06-01 08:01",
       "id": 3
     },
     {
-      "author": "test6",
-      "author_id": "6h4OFWf",
-      "post_id": "002",
-      "content": "wwdwdwd",
-      "published_at": "2058-03-22 16:42",
+      "author": "name",
+      "author_id": "001",
+      "post_id": "001",
+      "content": "wswswswsws",
+      "published_at": "2064-02-13 10:57",
       "id": 4
-    },
-    {
-      "author": "nikita",
-      "author_id": "AKKWQwe",
-      "post_id": "002",
-      "content": "3e3e3e3e",
-      "published_at": "2054-09-24 19:45",
-      "id": 5
-    },
-    {
-      "author": "nikita",
-      "author_id": "AKKWQwe",
-      "post_id": "002",
-      "content": "3e3e3e3e",
-      "published_at": "2041-04-22 15:10",
-      "id": 6
-    },
-    {
-      "author": "nikita",
-      "author_id": "AKKWQwe",
-      "post_id": "002",
-      "content": "swsww",
-      "published_at": "2034-01-19 07:57",
-      "id": 7
     }
   ],
   "sessions": [
     {
-      "hash": "0.57952694048688502270749722811160609126091003417969",
+      "hash": "0.40337216284097210383663423272082582116127014160156",
       "user": {
         "id": "001",
         "login": "name",
@@ -246,15 +186,26 @@
       "id": 1
     },
     {
-      "hash": "0.38132366725418131991887094045523554086685180664063",
+      "hash": "0.56883731801013959206159142922842875123023986816406",
       "user": {
-        "id": "AKKWQwe",
-        "login": "nikita",
+        "id": "001",
+        "login": "name",
         "password": "qwerty",
-        "registeredAt": "2058-03-22 11:20",
-        "roleId": 2
+        "registeredAt": "2030-08-24",
+        "roleId": 0
       },
       "id": 2
+    },
+    {
+      "hash": "0.45060087317572350418259929938358254730701446533203",
+      "user": {
+        "id": "001",
+        "login": "name",
+        "password": "qwerty",
+        "registeredAt": "2030-08-24",
+        "roleId": 0
+      },
+      "id": 3
     }
   ]
 }

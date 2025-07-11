@@ -1,7 +1,23 @@
 import styled from 'styled-components';
 import { Icon } from '../../../../../../components';
+import { removeCommentAsync } from '../../../../../../redux/thunks';
+import { useServerRequest } from '../../../../../../hooks';
+import { useDispatch } from 'react-redux';
+import { openModal } from '../../../../../../redux/actions';
 
-const CommentContainer = ({ className, id, author, content, publishedAt }) => {
+const CommentContainer = ({ className, id, postId, author, content, publishedAt }) => {
+	const dispatch = useDispatch();
+	const requestServer = useServerRequest();
+
+	const onDeleteComment = (postId, idComment) => {
+		dispatch(
+			openModal({
+				text: 'Удалить комментарий?',
+				onConfirm: () => dispatch(removeCommentAsync(requestServer, postId, idComment)),
+			}),
+		);
+	};
+
 	return (
 		<div className={className}>
 			<div className='comment-container'>
@@ -17,7 +33,7 @@ const CommentContainer = ({ className, id, author, content, publishedAt }) => {
 				</div>
 				<div className='comment-text'>{content}</div>
 			</div>
-			<Icon iconId='fa-trash-o' size={20} margin={'0 0 0 10px'} />
+			<Icon iconId='fa-trash-o' size={20} margin={'0 0 0 10px'} onClick={() => onDeleteComment(postId, id)} />
 		</div>
 	);
 };
