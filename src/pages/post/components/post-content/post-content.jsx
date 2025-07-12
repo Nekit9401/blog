@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { H2, Icon } from '../../../../components';
+import { H2 } from '../../../../components';
 import { SpecialPanel } from '../special-panel/special-panel';
 import { useNavigate } from 'react-router-dom';
 
@@ -16,6 +16,7 @@ const PostContentContainer = ({ className, post }) => {
 			{imageUrl && <img src={imageUrl} alt={title} />}
 			<H2>{title}</H2>
 			<SpecialPanel
+				postId={id}
 				publishedAt={publishedAt}
 				margin={'-20px 0 20px'}
 				iconEditButton={'fa-pencil-square-o'}

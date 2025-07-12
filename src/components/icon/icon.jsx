@@ -9,6 +9,6 @@ const IconContainer = ({ className, iconId, ...props }) => (
 export const Icon = styled(IconContainer)`
 	font-size: ${({ size = 25 }) => size}px;
 	margin: ${({ margin = 0 }) => margin};
-	cursor: ${({ cursor }) => (!cursor ? 'pointer' : cursor)};
+	cursor: ${({ onClick }) => (onClick ? 'pointer' : 'default')};
 	color: ${({ disabled }) => (disabled ? '#ccc' : '#000')};
 `;

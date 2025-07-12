@@ -17,6 +17,9 @@ export const postReducer = (state = initialPostState, action) => {
 				...action.payload,
 			};
 
+		case ACTION_TYPE.DELETE_POST:
+			return initialPostState;
+
 		default:
 			return state;
 	}

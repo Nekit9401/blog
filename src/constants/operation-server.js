@@ -10,4 +10,5 @@ export const OPERATION_SERVER = {
 	LOGOUT: 'logout',
 	REMOVE_POST_COMMENT: 'removePostComment',
 	SAVE_POST: 'savePost',
+	REMOVE_POST: 'removePost',
 };

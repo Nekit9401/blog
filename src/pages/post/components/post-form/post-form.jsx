@@ -1,8 +1,7 @@
 import styled from 'styled-components';
-import { H2, Icon, Input } from '../../../../components';
+import { Input } from '../../../../components';
 import { SpecialPanel } from '../special-panel/special-panel';
 import { useRef } from 'react';
-import { sanitezeContent } from './utils';
 import { useDispatch } from 'react-redux';
 import { savePostAsync } from '../../../../redux/thunks';
 import { useServerRequest } from '../../../../hooks';
@@ -36,6 +35,7 @@ const PostFormContainer = ({ className, post }) => {
 			<Input ref={imageRef} defaultValue={imageUrl} placeholder='Ссылка на изображение...' />
 			<Input ref={titleRef} defaultValue={title} placeholder='Заголовок...' />
 			<SpecialPanel
+				postId={id}
 				publishedAt={publishedAt}
 				margin={'10px 0 20px'}
 				iconEditButton={'fa-floppy-o'}
