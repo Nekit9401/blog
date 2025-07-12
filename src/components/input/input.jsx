@@ -9,6 +9,7 @@ export const Input = styled(InputContainer)`
 	width: ${({ width = '100%' }) => width};
 	margin: 0 0 10px;
 	padding: 10px;
-	border 1px solid #000;
+	border: 1px solid #ccc;
+	border-radius: 4px;
 	font-size: 18px;
 `;
