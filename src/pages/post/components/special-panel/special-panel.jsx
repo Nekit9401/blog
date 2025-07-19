@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { Icon } from '../../../../components';
 import { useDispatch } from 'react-redux';
-import { ACTION_TYPE, deletePostAction, openModal } from '../../../../redux/actions';
+import { deletePostAction, openModal } from '../../../../redux/actions';
 import { removePostAsync } from '../../../../redux/thunks';
 import { useServerRequest } from '../../../../hooks';
 import { useNavigate } from 'react-router-dom';
@@ -27,12 +27,12 @@ const SpecialPanelContainer = ({ className, postId, publishedAt, iconEditButton,
 	return (
 		<div className={className}>
 			<div className='published-at'>
-				<Icon iconId='fa-calendar-o' size={20} margin={'0 10px 0 0'} />
+				{publishedAt && <Icon iconId='fa-calendar-o' size={20} margin={'0 10px 0 0'} cursor={'default'} />}
 				{publishedAt}
 			</div>
 			<div className='buttons'>
 				<Icon iconId={iconEditButton} size={20} margin={'0 10px 0 0'} onClick={onEditButton} />
-				<Icon iconId='fa-trash-o' size={20} margin={'0 10px 0 0'} onClick={onDeletePost} />
+				{publishedAt && <Icon iconId='fa-trash-o' size={20} margin={'0 10px 0 0'} onClick={onDeletePost} />}
 			</div>
 		</div>
 	);

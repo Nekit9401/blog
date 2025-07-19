@@ -1,39 +1,43 @@
 import styled from 'styled-components';
 import { Input } from '../../../../components';
 import { SpecialPanel } from '../special-panel/special-panel';
-import { useRef } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { savePostAsync } from '../../../../redux/thunks';
 import { useServerRequest } from '../../../../hooks';
 import { useNavigate } from 'react-router-dom';
 
-const PostFormContainer = ({ className, post }) => {
-	const { id, title, imageUrl, content, publishedAt } = post;
+const PostFormContainer = ({ className, post: { id, title, imageUrl, content, publishedAt } }) => {
+	const [imageUrlValue, setImageUrlValue] = useState(imageUrl || '');
+	const [titleValue, setTitleValue] = useState(title || '');
+	const [contentValue, setContentValue] = useState(content || '');
+
+	useLayoutEffect(() => {
+		setImageUrlValue(imageUrl);
+		setTitleValue(title);
+		setContentValue(content);
+	}, [imageUrl, title, content]);
 
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
 
-	const imageRef = useRef(null);
-	const titleRef = useRef(null);
-	const contentRef = useRef(null);
-
 	const onSave = async () => {
-		const newImageUrl = imageRef.current.value;
-		const newTitle = titleRef.current.value;
-		const newContent = contentRef.current.value;
-
-		await dispatch(
-			savePostAsync(requestServer, { id, imageUrl: newImageUrl, title: newTitle, content: newContent }),
+		const savedPostData = await dispatch(
+			savePostAsync(requestServer, { id, imageUrl: imageUrlValue, title: titleValue, content: contentValue }),
 		);
 
-		navigate(`/post/${id}`);
+		navigate(`/post/${savedPostData.id}`);
 	};
+
+	const imageUrlOnChange = ({ target }) => setImageUrlValue(target.value);
+	const titleOnChange = ({ target }) => setTitleValue(target.value);
+	const contentOnChange = ({ target }) => setContentValue(target.value);
 
 	return (
 		<div className={className}>
-			<Input ref={imageRef} defaultValue={imageUrl} placeholder='Ссылка на изображение...' />
-			<Input ref={titleRef} defaultValue={title} placeholder='Заголовок...' />
+			<Input value={imageUrlValue} placeholder='Ссылка на изображение...' onChange={imageUrlOnChange} />
+			<Input value={titleValue} placeholder='Заголовок...' onChange={titleOnChange} />
 			<SpecialPanel
 				postId={id}
 				publishedAt={publishedAt}
@@ -42,7 +46,7 @@ const PostFormContainer = ({ className, post }) => {
 				onEditButton={onSave}
 			/>
 
-			<textarea ref={contentRef} defaultValue={content} className='post-text' />
+			<textarea value={contentValue} className='post-text' onChange={contentOnChange} />
 		</div>
 	);
 };

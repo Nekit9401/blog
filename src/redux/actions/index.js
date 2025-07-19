@@ -6,3 +6,4 @@ export * from './set-post-data';
 export * from './close-modal';
 export * from './open-modal';
 export * from './delete-post';
+export * from './reset-post-data';
