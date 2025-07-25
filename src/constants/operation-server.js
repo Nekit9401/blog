@@ -11,4 +11,5 @@ export const OPERATION_SERVER = {
 	REMOVE_POST_COMMENT: 'removePostComment',
 	SAVE_POST: 'savePost',
 	REMOVE_POST: 'removePost',
+	FETCH_POSTS: 'fetchPosts',
 };

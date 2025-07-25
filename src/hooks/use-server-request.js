@@ -15,6 +15,7 @@ export const useServerRequest = () => {
 				OPERATION_SERVER.UPDATE_USER_ROLE,
 				OPERATION_SERVER.REMOVE_USER,
 				OPERATION_SERVER.FETCH_POST,
+				OPERATION_SERVER.FETCH_POSTS,
 			].includes(operation)
 				? params
 				: [session, ...params];
