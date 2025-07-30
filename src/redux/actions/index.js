@@ -7,3 +7,6 @@ export * from './close-modal';
 export * from './open-modal';
 export * from './delete-post';
 export * from './reset-post-data';
+export * from './set-error';
+export * from './ui-start-loading';
+export * from './ui-stop-loading';

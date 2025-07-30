@@ -2,7 +2,7 @@
 // import styles from 'App.module.css';
 import { Route, Routes } from 'react-router-dom';
 import styled from 'styled-components';
-import { Header, Footer, Modal } from './components';
+import { Header, Footer, Modal, Error } from './components';
 import { Authorization, Main, Post, Registration, Users } from './pages';
 import { useDispatch } from 'react-redux';
 import { useLayoutEffect } from 'react';
@@ -54,7 +54,7 @@ export const Blog = () => {
 					<Route path='/post' element={<Post />} />
 					<Route path='/post/:id' element={<Post />} />
 					<Route path='/post/:id/edit' element={<Post />} />
-					<Route path='*' element={<div>Ошибка</div>} />
+					<Route path='*' element={<Error error='Страница не существует' />} />
 				</Routes>
 			</Page>
 			<Footer />

@@ -5,14 +5,18 @@ import { useEffect, useLayoutEffect } from 'react';
 import { useMatch, useParams } from 'react-router-dom';
 import { useServerRequest } from '../../hooks';
 import { loadPostAsync } from '../../redux/thunks';
-import { selectPost } from '../../redux/selectors';
+import { selectError, selectIsLoading, selectPost } from '../../redux/selectors';
 import { RESET_POST_DATA } from '../../redux/actions';
+import { Error, PrivateContent } from '../../components';
+import { ROLE } from '../../constants';
 
 const PostContainer = ({ className }) => {
 	const dispatch = useDispatch();
 	const params = useParams();
 	const requestServer = useServerRequest();
 	const post = useSelector(selectPost);
+	const error = useSelector(selectError);
+	const isLoading = useSelector(selectIsLoading);
 	const isEditing = useMatch('/post/:id/edit');
 	const isCreating = useMatch('/post');
 
@@ -21,22 +25,33 @@ const PostContainer = ({ className }) => {
 	}, [dispatch, isCreating]);
 
 	useEffect(() => {
-		if (isCreating) {
-			return;
-		}
-		dispatch(loadPostAsync(requestServer, params.id));
+		const fetchPostData = async () => {
+			if (isCreating) {
+				return;
+			}
+
+			await dispatch(loadPostAsync(requestServer, params.id));
+		};
+
+		fetchPostData();
 	}, [dispatch, params.id, requestServer, isCreating]);
 
-	return (
-		<div className={className}>
-			{isCreating || isEditing ? (
+	if (isLoading) {
+		return <div>Загрузка...</div>;
+	}
+
+	return error ? (
+		<Error error={error} />
+	) : isCreating || isEditing ? (
+		<PrivateContent access={[ROLE.ADMIN]}>
+			<div className={className}>
 				<PostForm post={post} />
-			) : (
-				<>
-					<PostContent post={post} />
-					<Comments comments={post.comments} postId={post.id} />
-				</>
-			)}
+			</div>
+		</PrivateContent>
+	) : (
+		<div className={className}>
+			<PostContent post={post} />
+			<Comments comments={post.comments} postId={post.id} />
 		</div>
 	);
 };

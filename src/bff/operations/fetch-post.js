@@ -1,15 +1,22 @@
 import { getPost, getComments } from '../api';
 
 export const fetchPost = async (postId) => {
-	const post = await getPost(postId);
+	try {
+		const post = await getPost(postId);
 
-	const comments = await getComments(postId);
+		const comments = await getComments(postId);
 
-	return {
-		error: null,
-		res: {
-			...post,
-			comments,
-		},
-	};
+		return {
+			error: null,
+			res: {
+				...post,
+				comments,
+			},
+		};
+	} catch (error) {
+		return {
+			error,
+			res: null,
+		};
+	}
 };

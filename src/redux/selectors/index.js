@@ -8,3 +8,5 @@ export * from './select-modal-text';
 export * from './select-modal-is-open';
 export * from './select-modal-on-confirm';
 export * from './select-modal-on-cancel';
+export * from './select-error';
+export * from './select-is-loading';
