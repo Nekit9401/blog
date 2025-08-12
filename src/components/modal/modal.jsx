@@ -48,7 +48,7 @@ export const Modal = styled(ModalContainer)`
 	display: flex;
 	position: fixed;
 	inset: 0;
-	z-index: 20;
+	z-index: 99;
 
 	& h3 {
 		text-align: center;

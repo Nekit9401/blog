@@ -20,6 +20,13 @@
       "registered_at": "2036-10-09 21:53",
       "role_id": 2,
       "id": "8UU6n3N"
+    },
+    {
+      "login": "test",
+      "password": "qwerty",
+      "registered_at": "2052-05-02 15:40",
+      "role_id": 2,
+      "id": "PtTxM58"
     }
   ],
   "roles": [
@@ -235,6 +242,14 @@
       "content": "edededeede",
       "published_at": "2041-07-18 17:52",
       "id": 20
+    },
+    {
+      "author": "test",
+      "author_id": "PtTxM58",
+      "post_id": "003",
+      "content": "Тест",
+      "published_at": "2047-02-11 15:36",
+      "id": 21
     }
   ],
   "sessions": [
@@ -294,7 +309,7 @@
       "id": 5
     },
     {
-      "hash": "0.72931637120891823489188254825421608984470367431641",
+      "hash": "0.08757249975244030260057570558274164795875549316406",
       "user": {
         "id": "001",
         "login": "name",
