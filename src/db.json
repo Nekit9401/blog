@@ -281,6 +281,28 @@
         "roleId": 0
       },
       "id": 4
+    },
+    {
+      "hash": "0.48707500018564786614660988561809062957763671875000",
+      "user": {
+        "id": "8UU6n3N",
+        "login": "test4",
+        "password": "qwerty",
+        "registeredAt": "2036-10-09 21:53",
+        "roleId": 2
+      },
+      "id": 5
+    },
+    {
+      "hash": "0.64700024886478701979797278909245505928993225097656",
+      "user": {
+        "id": "AKKWQwe",
+        "login": "nikita",
+        "password": "qwerty",
+        "registeredAt": "2058-03-22 11:20",
+        "roleId": 1
+      },
+      "id": 6
     }
   ]
 }

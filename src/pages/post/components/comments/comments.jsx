@@ -3,9 +3,10 @@ import styled from 'styled-components';
 import { Icon } from '../../../../components';
 import { Comment } from './components';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectUserId, selectUserLogin } from '../../../../redux/selectors';
+import { selectUserId, selectUserLogin, selectUserRole } from '../../../../redux/selectors';
 import { useServerRequest } from '../../../../hooks';
 import { addCommentAsync } from '../../../../redux/thunks';
+import { ROLE } from '../../../../constants';
 
 const CommentsContainer = ({ className, comments, postId }) => {
 	const [newComment, setNewComment] = useState('');
@@ -14,28 +15,33 @@ const CommentsContainer = ({ className, comments, postId }) => {
 	const userId = useSelector(selectUserId);
 	const authorName = useSelector(selectUserLogin);
 	const requestServer = useServerRequest();
+	const userRole = useSelector(selectUserRole);
 
 	const onNewCommentAdd = (postId, userId, authorName, content) => {
 		dispatch(addCommentAsync(requestServer, postId, userId, authorName, content));
 		setNewComment('');
 	};
 
+	const isGuest = ![ROLE.ADMIN, ROLE.MODERATOR, ROLE.READER].includes(userRole);
+
 	return (
 		<div className={className}>
-			<div className='new-comment'>
-				<textarea
-					name='comment'
-					value={newComment}
-					placeholder='Комментарий...'
-					onChange={({ target }) => setNewComment(target.value)}
-				></textarea>
-				<Icon
-					iconId='fa-paper-plane-o'
-					size={18}
-					margin={'0 0 0 10px'}
-					onClick={() => onNewCommentAdd(postId, userId, authorName, newComment)}
-				/>
-			</div>
+			{!isGuest && (
+				<div className='new-comment'>
+					<textarea
+						name='comment'
+						value={newComment}
+						placeholder='Комментарий...'
+						onChange={({ target }) => setNewComment(target.value)}
+					></textarea>
+					<Icon
+						iconId='fa-paper-plane-o'
+						size={18}
+						margin={'0 0 0 10px'}
+						onClick={() => onNewCommentAdd(postId, userId, authorName, newComment)}
+					/>
+				</div>
+			)}
 			<div className='comments-list'>
 				{comments.map(({ id, author, content, publishedAt }) => (
 					<Comment

@@ -2,12 +2,15 @@ import styled from 'styled-components';
 import { Icon } from '../../../../../../components';
 import { removeCommentAsync } from '../../../../../../redux/thunks';
 import { useServerRequest } from '../../../../../../hooks';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { openModal } from '../../../../../../redux/actions';
+import { selectUserRole } from '../../../../../../redux/selectors';
+import { ROLE } from '../../../../../../constants';
 
 const CommentContainer = ({ className, id, postId, author, content, publishedAt }) => {
 	const dispatch = useDispatch();
 	const requestServer = useServerRequest();
+	const userRole = useSelector(selectUserRole);
 
 	const onDeleteComment = (postId, idComment) => {
 		dispatch(
@@ -17,6 +20,8 @@ const CommentContainer = ({ className, id, postId, author, content, publishedAt 
 			}),
 		);
 	};
+
+	const isAdminOrModerator = [ROLE.ADMIN, ROLE.MODERATOR].includes(userRole);
 
 	return (
 		<div className={className}>
@@ -33,7 +38,9 @@ const CommentContainer = ({ className, id, postId, author, content, publishedAt 
 				</div>
 				<div className='comment-text'>{content}</div>
 			</div>
-			<Icon iconId='fa-trash-o' size={20} margin={'0 0 0 10px'} onClick={() => onDeleteComment(postId, id)} />
+			{isAdminOrModerator && (
+				<Icon iconId='fa-trash-o' size={20} margin={'0 0 0 10px'} onClick={() => onDeleteComment(postId, id)} />
+			)}
 		</div>
 	);
 };

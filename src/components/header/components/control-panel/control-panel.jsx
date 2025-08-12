@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { selectUserLogin, selectUserRole, selectUserSession } from '../../../../redux/selectors';
 import { ROLE } from '../../../../constants';
 import { logout } from '../../../../redux/actions';
+import { checkAccess } from '../../../../utils';
 
 const RightAligned = styled.div`
 	display: flex;
@@ -28,6 +29,8 @@ const ControlPanelContainer = ({ className }) => {
 		sessionStorage.removeItem('userData');
 	};
 
+	const isAdmin = checkAccess([ROLE.ADMIN], roleId);
+
 	return (
 		<div className={className}>
 			<RightAligned>
@@ -44,12 +47,16 @@ const ControlPanelContainer = ({ className }) => {
 			</RightAligned>
 			<RightAligned>
 				<Icon iconId='fa-backward' size={22} margin={'10px 0 0 0'} onClick={() => navigate(-1)} />
-				<Link to='/post'>
-					<Icon iconId='fa-file-text-o' size={22} margin={'10px 0 0 18px'} />
-				</Link>
-				<Link to='/users'>
-					<Icon iconId='fa-users' size={22} margin={'10px 0 0 18px'} />
-				</Link>
+				{isAdmin && (
+					<>
+						<Link to='/post'>
+							<Icon iconId='fa-file-text-o' size={22} margin={'10px 0 0 18px'} />
+						</Link>
+						<Link to='/users'>
+							<Icon iconId='fa-users' size={22} margin={'10px 0 0 18px'} />
+						</Link>
+					</>
+				)}
 			</RightAligned>
 		</div>
 	);
