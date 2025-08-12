@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import PropTypes from 'prop-types';
 
 const IconContainer = ({ className, iconId, ...props }) => (
 	<div className={className} {...props}>
@@ -12,3 +13,7 @@ export const Icon = styled(IconContainer)`
 	cursor: ${({ cursor }) => (cursor ? cursor : 'pointer')};
 	color: ${({ disabled }) => (disabled ? '#ccc' : '#000')};
 `;
+
+Icon.propTypes = {
+	iconId: PropTypes.string.isRequired,
+};

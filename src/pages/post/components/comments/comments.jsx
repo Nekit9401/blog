@@ -6,7 +6,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { selectUserId, selectUserLogin, selectUserRole } from '../../../../redux/selectors';
 import { useServerRequest } from '../../../../hooks';
 import { addCommentAsync } from '../../../../redux/thunks';
-import { ROLE } from '../../../../constants';
+import { PROP_TYPE, ROLE } from '../../../../constants';
+import PropTypes from 'prop-types';
 
 const CommentsContainer = ({ className, comments, postId }) => {
 	const [newComment, setNewComment] = useState('');
@@ -75,3 +76,8 @@ export const Comments = styled(CommentsContainer)`
 		resize: none;
 	}
 `;
+
+Comments.propTypes = {
+	comments: PropTypes.arrayOf(PROP_TYPE.COMMENT).isRequired,
+	postId: PropTypes.string.isRequired,
+};

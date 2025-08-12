@@ -175,14 +175,6 @@
     {
       "author": "name",
       "author_id": "001",
-      "post_id": "004",
-      "content": "цыцыцыцыц",
-      "published_at": "2064-08-06 15:19",
-      "id": 11
-    },
-    {
-      "author": "name",
-      "author_id": "001",
       "post_id": "012",
       "content": "edededede",
       "published_at": "2057-05-07 15:17",
@@ -235,6 +227,14 @@
       "content": "rfrfrfrfrf",
       "published_at": "2036-10-06 15:35",
       "id": 19
+    },
+    {
+      "author": "name",
+      "author_id": "001",
+      "post_id": "004",
+      "content": "edededeede",
+      "published_at": "2041-07-18 17:52",
+      "id": 20
     }
   ],
   "sessions": [
@@ -294,13 +294,13 @@
       "id": 5
     },
     {
-      "hash": "0.64700024886478701979797278909245505928993225097656",
+      "hash": "0.72931637120891823489188254825421608984470367431641",
       "user": {
-        "id": "AKKWQwe",
-        "login": "nikita",
+        "id": "001",
+        "login": "name",
         "password": "qwerty",
-        "registeredAt": "2058-03-22 11:20",
-        "roleId": 1
+        "registeredAt": "2030-08-24",
+        "roleId": 0
       },
       "id": 6
     }

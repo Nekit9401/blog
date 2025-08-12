@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { H2 } from '../../../../components';
 import { SpecialPanel } from '../special-panel/special-panel';
 import { useNavigate } from 'react-router-dom';
+import { PROP_TYPE } from '../../../../constants';
 
 const PostContentContainer = ({ className, post }) => {
 	const { id, title, imageUrl, content, publishedAt } = post;
@@ -38,3 +39,7 @@ export const PostContent = styled(PostContentContainer)`
 		white-space: pre-line;
 	}
 `;
+
+PostContent.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
+};

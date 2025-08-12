@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { checkAccess } from '../../../../utils';
 import { ROLE } from '../../../../constants';
 import { selectUserRole } from '../../../../redux/selectors';
+import PropTypes from 'prop-types';
 
 const SpecialPanelContainer = ({ className, postId, publishedAt, iconEditButton, onEditButton }) => {
 	const dispatch = useDispatch();
@@ -62,3 +63,10 @@ export const SpecialPanel = styled(SpecialPanelContainer)`
 		align-items: center;
 	}
 `;
+
+SpecialPanel.propTypes = {
+	postId: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+	iconEditButton: PropTypes.string.isRequired,
+	onEditButton: PropTypes.func.isRequired,
+};

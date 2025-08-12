@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { openModal } from '../../../../../../redux/actions';
 import { selectUserRole } from '../../../../../../redux/selectors';
 import { ROLE } from '../../../../../../constants';
+import PropTypes from 'prop-types';
 
 const CommentContainer = ({ className, id, postId, author, content, publishedAt }) => {
 	const dispatch = useDispatch();
@@ -75,3 +76,11 @@ export const Comment = styled(CommentContainer)`
 		align-items: center;
 	}
 `;
+
+Comment.propTypes = {
+	postId: PropTypes.string.isRequired,
+	id: PropTypes.number.isRequired,
+	author: PropTypes.string.isRequired,
+	content: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+};
